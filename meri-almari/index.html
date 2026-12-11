@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meri Almari — Offline Indian Wardrobe &amp; Closet App</title>
+  <meta name="description" content="Organize sarees, blouses, lehengas, jewelry &amp; daily outfits 100% offline. Pair Jodis, unlock Noor's 14 quests &amp; export .almari backups. Free on Android.">
+  <link rel="canonical" href="https://biman-ghosh.github.io/meri-almari/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#FAFAFC">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Meri Almari — Offline Indian Wardrobe &amp; Closet App">
+  <meta property="og:description" content="Organize sarees, blouses, lehengas, jewelry &amp; daily outfits 100% offline. Pair Jodis, unlock Noor's 14 quests &amp; export .almari backups. Free on Android.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://biman-ghosh.github.io/meri-almari/">
+  <meta property="og:site_name" content="Meri Almari">
+  <meta property="og:locale" content="en_IN">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Meri Almari — Offline Indian Wardrobe &amp; Closet App">
+  <meta name="twitter:description" content="100% offline digital wardrobe for Indian &amp; fusion closets. Pair Jodis, export lookbooks, and track outfits with Noor on Android.">
+
+  <!-- Fonts: Editorial Serif + Crisp Sans-Serif -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Structured Data: SoftwareApplication & FAQPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Meri Almari",
+        "operatingSystem": "Android",
+        "applicationCategory": "LifestyleApplication",
+        "description": "100% offline Android digital wardrobe and Indian closet organizer for sarees, blouses, lehengas, kurtas, dupattas, jewelry, and fusion casuals. Features Pair Jodi Studio, themeable lookbook share cards, Noor style companion with 14 quests, 5 Indian languages, and portable .almari ZIP backups.",
+        "url": "https://biman-ghosh.github.io/meri-almari/",
+        "downloadUrl": "https://play.google.com/store/apps/details?id=com.merialmari.app",
+        "inLanguage": ["en", "hi", "bn", "ta", "te"],
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "INR"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Meri Almari organize Indian and fusion wardrobes?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meri Almari gives you dedicated categories for Sarees, Blouses, Lehengas, Kurtas, Dupattas, and Jewelry alongside Western and GenZ casuals. Every piece can be tagged by color, category, fabric, occasion, storage location, and wash or care status."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Meri Almari really work 100% offline without an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Meri Almari stores your entire wardrobe and fast local WebP photo catalog directly on your Android device. There are no mandatory cloud accounts, no signups, and no internet connection required to browse, tag, or style outfits."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does Pair Jodi Studio work for sarees and outfits?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pair Jodi Studio lets you visually mix and match a Saree, Blouse, and Jewelry or accessories together, then export 1-tap Themeable Lookbook Share Cards in Editorial Linen, Festive Silk, or Minimal Gallery styles for WhatsApp and Instagram."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I back up or move my wardrobe to a new phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can export your entire catalog and WebP photos as a single portable .almari ZIP archive at any time and restore it on another device, or enable optional Google Drive sync whenever you choose."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which languages does Meri Almari support?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Meri Almari natively supports 5 languages: English, Hindi, Bengali, Tamil, and Telugu."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg-canvas: #FAFAFC;
+      --bg-surface: #FFFFFF;
+      --border-subtle: #ECEAF0;
+      --border-strong: #DCD8E4;
+      --ink-primary: #14111A;
+      --ink-secondary: #4B4557;
+      --ink-muted: #6E677B;
+      --accent-magenta: #BE185D;
+      --accent-magenta-soft: #FDF2F8;
+      --accent-teal: #0F766E;
+      --accent-teal-soft: #F0FDFA;
+      --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --max-w: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 250, 252, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+
+    .brand-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-magenta);
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--ink-secondary);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink-primary);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: var(--ink-primary);
+      color: #FFFFFF;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--ink-primary);
+      transition: background-color 0.18s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: #262030;
+      transform: translateY(-1px);
+    }
+
+    .btn-primary-sm {
+      padding: 9px 16px;
+      font-size: 0.85rem;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background-color: var(--bg-surface);
+      color: var(--ink-primary);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 13px 22px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--ink-primary);
+      background-color: #F4F2F7;
+    }
+
+    /* Eyebrow & Headings */
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-magenta);
+      margin-bottom: 12px;
+    }
+
+    .eyebrow-teal {
+      color: var(--accent-teal);
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--ink-primary);
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.85rem);
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-copy p.lead {
+      font-size: 1.08rem;
+      color: var(--ink-secondary);
+      margin: 20px 0 28px;
+      max-width: 56ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+      max-width: 520px;
+    }
+
+    .metric-val {
+      font-family: var(--font-serif);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      line-height: 1.1;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Hero Showcase Card */
+    .hero-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 28px;
+      box-shadow: 0 12px 32px rgba(20, 17, 26, 0.04);
+    }
+
+    .card-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 20px;
+    }
+
+    .card-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-teal);
+    }
+
+    .card-status {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    .jodi-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .jodi-tile {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 14px 12px;
+    }
+
+    .swatch {
+      width: 100%;
+      height: 44px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .swatch-saree {
+      background: linear-gradient(135deg, #BE185D 0%, #831843 100%);
+    }
+
+    .swatch-blouse {
+      background: linear-gradient(135deg, #0F766E 0%, #115E59 100%);
+    }
+
+    .swatch-jewelry {
+      background: linear-gradient(135deg, #D97706 0%, #92400E 100%);
+    }
+
+    .jodi-tile strong {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--ink-primary);
+    }
+
+    .jodi-tile span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .qr-cta-box {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 16px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+    }
+
+    .qr-link {
+      flex-shrink: 0;
+      background: #FFFFFF;
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 6px;
+      transition: border-color 0.15s ease;
+    }
+
+    .qr-link:hover {
+      border-color: var(--accent-magenta);
+    }
+
+    .qr-link img {
+      width: 88px;
+      height: 88px;
+    }
+
+    .qr-copy strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--ink-primary);
+      margin-bottom: 4px;
+    }
+
+    .qr-copy p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-secondary);
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .section-header p {
+      color: var(--ink-secondary);
+      margin: 14px 0 0;
+      font-size: 1.02rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 26px;
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--ink-secondary);
+      font-size: 0.95rem;
+    }
+
+    .tag-list {
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag-list li {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* Lookbook Themes */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .theme-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 20px;
+      border-top: 3px solid var(--ink-primary);
+    }
+
+    .theme-card.theme-festive {
+      border-top-color: var(--accent-magenta);
+    }
+
+    .theme-card.theme-gallery {
+      border-top-color: var(--accent-teal);
+    }
+
+    .theme-card strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .theme-card span {
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    /* Noor & Quests */
+    .noor-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .quest-table {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    .quest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    .quest-row strong {
+      color: var(--ink-primary);
+    }
+
+    .quest-row span {
+      color: var(--accent-teal);
+      font-weight: 600;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    /* Languages & Offline */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .lang-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 14px;
+    }
+
+    .lang-native {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .lang-en {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      gap: 12px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 18px 22px;
+    }
+
+    .faq-item summary {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--ink-primary);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: var(--accent-magenta);
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 12px 0 0;
+      color: var(--ink-secondary);
+      font-size: 0.94rem;
+    }
+
+    /* Final CTA */
+    .cta-band {
+      padding: 64px 0;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cta-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .cta-qr-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 20px;
+      max-width: 420px;
+    }
+
+    .cta-qr-wrap img {
+      width: 112px;
+      height: 112px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 36px 0;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink-primary);
+      text-decoration: underline;
+    }
+
+    @media (min-width: 768px) {
+      .header-nav {
+        display: flex;
+      }
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .theme-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .noor-panel {
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+      }
+      .lang-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .cta-inner {
+        grid-template-columns: 1.2fr 0.8fr;
+      }
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-name">Meri Almari</span>
+        <span class="brand-tag">Offline Closet</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary">
+        <a href="#wardrobe">Wardrobe</a>
+        <a href="#jodi-studio">Pair Jodi Studio</a>
+        <a href="#noor">Meet Noor</a>
+        <a href="#privacy">Offline &amp; Backup</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="btn-primary btn-primary-sm" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer">
+        Get it on Google Play
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">100% Offline Indian Digital Wardrobe</span>
+          <h1>Your entire almari, organized on your phone—without the cloud.</h1>
+          <p class="lead">
+            Catalog sarees, blouses, lehengas, kurtas, dupattas, jewelry, and everyday Western outfits in seconds. Mix and match in Pair Jodi Studio, complete Noor's 14 styling quests, and keep every photo private on Android.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer">
+              Get it on Google Play
+            </a>
+            <a class="btn-secondary" href="#jodi-studio">
+              Explore Pair Jodi Studio
+            </a>
+          </div>
+          <div class="hero-metrics">
+            <div>
+              <div class="metric-val">100%</div>
+              <div class="metric-label">Offline &amp; Account-Free</div>
+            </div>
+            <div>
+              <div class="metric-val">5 Languages</div>
+              <div class="metric-label">EN, HI, BN, TA, TE</div>
+            </div>
+            <div>
+              <div class="metric-val">14 Quests</div>
+              <div class="metric-label">With Noor Companion</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Pair Jodi Studio Preview and Download QR">
+          <div class="card-header-row">
+            <span class="card-kicker">Pair Jodi Studio</span>
+            <span class="card-status">Festive Silk Card</span>
+          </div>
+          <div class="jodi-preview">
+            <div class="jodi-tile">
+              <div class="swatch swatch-saree" aria-hidden="true"></div>
+              <strong>Kanjeevaram</strong>
+              <span>Rani Silk · Trunk 2</span>
+            </div>
+            <div class="jodi-tile">
+              <div class="swatch swatch-blouse" aria-hidden="true"></div>
+              <strong>Zari Blouse</strong>
+              <span>Peacock Teal · Ready</span>
+            </div>
+            <div class="jodi-tile">
+              <div class="swatch swatch-jewelry" aria-hidden="true"></div>
+              <strong>Temple Jhumka</strong>
+              <span>Antique Gold · Box A</span>
+            </div>
+          </div>
+          <div class="qr-cta-box">
+            <a class="qr-link" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer" aria-label="Scan or click to Get Meri Almari on Google Play">
+              <img src="play-qr.svg" alt="QR code to Get Meri Almari on Google Play" width="88" height="88">
+            </a>
+            <div class="qr-copy">
+              <strong>Scan or tap to install</strong>
+              <p>Free on Android. Zero login walls, fast local WebP catalog, and portable .almari ZIP backups.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Built for Indian & Fusion Wardrobes -->
+    <section id="wardrobe" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Built for Indian &amp; Fusion Wardrobes</span>
+          <h2>Stop forcing sarees into Western "Dress" folders.</h2>
+          <p>
+            Global closet apps treat Indian attire as an afterthought. Meri Almari is structured around how Indian and fusion wardrobes actually live in trunks, hangers, and jewelry boxes.
+          </p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Indian Heritage Categories</h3>
+            <p>
+              Dedicated organization for Sarees, Blouses, Lehengas, Kurtas, Dupattas, and Jewelry—so every pallu, border, and matching blouse stays searchable.
+            </p>
+            <ul class="tag-list">
+              <li>Sarees</li>
+              <li>Blouses</li>
+              <li>Lehengas</li>
+              <li>Kurtas</li>
+              <li>Dupattas</li>
+              <li>Jewelry</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Western &amp; GenZ Casuals</h3>
+            <p>
+              Keep your everyday denim, blazers, co-ords, sneakers, and fusion Indo-Western pieces in the same clean catalog without switching apps.
+            </p>
+            <ul class="tag-list">
+              <li>Co-ords</li>
+              <li>Denim</li>
+              <li>Kurti + Jeans</li>
+              <li>Footwear</li>
+              <li>Bags</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Rich Attribute Tracking</h3>
+            <p>
+              Filter in milliseconds by color, category, fabric, occasion, exact storage location, and wash or dry-clean care status—even on airplane mode.
+            </p>
+            <ul class="tag-list">
+              <li>Fabric</li>
+              <li>Occasion</li>
+              <li>Storage Spot</li>
+              <li>Wash / Care</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pair Jodi Studio & Lookbook Cards -->
+    <section id="jodi-studio" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow eyebrow-teal">Pair Jodi Studio</span>
+          <h2>Pair your Saree, Blouse &amp; Jewelry. Share in one tap.</h2>
+          <p>
+            Test contrast blouses before you unpack a single trunk. Export crisp, themeable Lookbook Share Cards sized for WhatsApp family groups and Instagram Stories.
+          </p>
+        </div>
+        <div class="theme-grid">
+          <div class="theme-card">
+            <strong>Editorial Linen</strong>
+            <span>Warm daylight framing with clean serif captions for everyday curation and capsule planning.</span>
+          </div>
+          <div class="theme-card theme-festive">
+            <strong>Festive Silk</strong>
+            <span>Jewel-toned accents crafted for wedding trousseaus, Diwali nights, and Puja lookbooks.</span>
+          </div>
+          <div class="theme-card theme-gallery">
+            <strong>Minimal Gallery</strong>
+            <span>High-contrast museum grid that lets fabric weave, border, and jewelry shine.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Meet Noor -->
+    <section id="noor" class="section">
+      <div class="container">
+        <div class="noor-panel">
+          <div>
+            <span class="eyebrow">Meet Noor — Your Style Companion</span>
+            <h2>Wardrobe readiness, 14 interactive quests, and summary cards.</h2>
+            <p style="color: var(--ink-secondary); margin: 16px 0 20px;">
+              Noor keeps your closet active without nagging notifications. Track your wardrobe readiness score, unlock 14 playful styling quests as you catalog and wear pieces, and export a shareable <strong>Wardrobe Summary PNG Card</strong> anytime.
+            </p>
+            <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer">
+              Get it on Google Play
+            </a>
+          </div>
+          <div class="quest-table" aria-label="Sample Noor Styling Quests">
+            <div class="quest-row">
+              <strong>First Fit</strong>
+              <span>Quest 01 · Log your first outfit</span>
+            </div>
+            <div class="quest-row">
+              <strong>Silk Connoisseur</strong>
+              <span>Quest 04 · Catalog silk weaves</span>
+            </div>
+            <div class="quest-row">
+              <strong>Heritage Weaver</strong>
+              <span>Quest 07 · Tag regional crafts</span>
+            </div>
+            <div class="quest-row">
+              <strong>Jodi Stylist</strong>
+              <span>Quest 10 · Pair &amp; export lookbooks</span>
+            </div>
+            <div class="quest-row">
+              <strong>Laundry Boss</strong>
+              <span>Quest 14 · Master wash &amp; care status</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 Languages & Offline Privacy -->
+    <section id="privacy" class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <span class="eyebrow eyebrow-teal">100% Offline &amp; Portable</span>
+            <h3>Your photos never leave your phone unless you say so.</h3>
+            <p>
+              Meri Almari runs on a fast local WebP photo catalog—no cloud servers, no mandatory accounts, and no monthly subscription lock-in. Export your entire wardrobe as a single <code>.almari</code> ZIP backup, or enable optional Google Drive sync on your own terms.
+            </p>
+          </article>
+          <article class="card">
+            <span class="eyebrow">5 Indian Languages</span>
+            <h3>Feel at home in your own language.</h3>
+            <p>
+              Switch the entire interface natively across five languages so every member of the household can organize their almari effortlessly.
+            </p>
+            <div class="lang-grid">
+              <div class="lang-box">
+                <span class="lang-native">English</span>
+                <span class="lang-en">English</span>
+              </div>
+              <div class="lang-box">
+                <span class="lang-native">हिन्दी</span>
+                <span class="lang-en">Hindi</span>
+              </div>
+              <div class="lang-box">
+                <span class="lang-native">বাংলা</span>
+                <span class="lang-en">Bengali</span>
+              </div>
+              <div class="lang-box">
+                <span class="lang-native">தமிழ்</span>
+                <span class="lang-en">Tamil</span>
+              </div>
+              <div class="lang-box">
+                <span class="lang-native">తెలుగు</span>
+                <span class="lang-en">Telugu</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Frequently Asked Questions</span>
+          <h2>Everything you need to know.</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>How does Meri Almari organize Indian and fusion wardrobes?</summary>
+            <p>Meri Almari gives you dedicated categories for Sarees, Blouses, Lehengas, Kurtas, Dupattas, and Jewelry alongside Western and GenZ casuals. Every piece can be tagged by color, category, fabric, occasion, storage location, and wash or care status.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does Meri Almari really work 100% offline without an account?</summary>
+            <p>Yes. Meri Almari stores your entire wardrobe and fast local WebP photo catalog directly on your Android device. There are no mandatory cloud accounts, no signups, and no internet connection required to browse, tag, or style outfits.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How does Pair Jodi Studio work for sarees and outfits?</summary>
+            <p>Pair Jodi Studio lets you visually mix and match a Saree, Blouse, and Jewelry or accessories together, then export 1-tap Themeable Lookbook Share Cards in Editorial Linen, Festive Silk, or Minimal Gallery styles for WhatsApp and Instagram.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I back up or move my wardrobe to a new phone?</summary>
+            <p>You can export your entire catalog and WebP photos as a single portable .almari ZIP archive at any time and restore it on another device, or enable optional Google Drive sync whenever you choose.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which languages does Meri Almari support?</summary>
+            <p>Meri Almari natively supports 5 languages: English, Hindi, Bengali, Tamil, and Telugu.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA -->
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <span class="eyebrow eyebrow-teal">Free on Android</span>
+          <h2>Organize your almari today.</h2>
+          <p style="color: var(--ink-secondary); margin: 14px 0 24px; max-width: 50ch;">
+            Private, fast, and built for every saree, kurta, lehenga, and everyday fit you own.
+          </p>
+          <a class="btn-primary" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer">
+            Get it on Google Play
+          </a>
+        </div>
+        <div class="cta-qr-wrap">
+          <a class="qr-link" href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer" aria-label="Scan or tap QR code to Get Meri Almari on Google Play">
+            <img src="play-qr.svg" alt="Scannable QR code for Meri Almari on Google Play" width="112" height="112">
+          </a>
+          <div>
+            <strong style="display: block; margin-bottom: 4px;">Scan with your phone</strong>
+            <span style="font-size: 0.85rem; color: var(--ink-secondary);">Point your camera to open Meri Almari on Google Play, or tap the QR code directly.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 Meri Almari · Built by Biman Ghosh</div>
+      <div class="footer-links">
+        <a href="https://play.google.com/store/apps/details?id=com.merialmari.app" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+        <a href="sitemap.xml">Sitemap</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
